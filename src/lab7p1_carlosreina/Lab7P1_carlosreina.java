@@ -78,35 +78,65 @@ public class Lab7P1_carlosreina {
 
         System.out.println("La Cantidad de picos es: " + ContarPicos(temperaturas));
         
-        System.out.println("La racha ,as larga de aumentos es: " + RachasMasLarga (temperaturas));
+        System.out.println("La racha ,as larga de aumentos es: " + RachaMasLarga(temperaturas));
         
         System.out.println("Diferencias entre horas: ");
         PrintArray(Diferencias(temperaturas));
+    }
+    public static int[] GenerarTemperaturas(int min, int max) {
+        Random random = new Random();
+        int [] temperaturas = new int[24];
         
+        for (int i = 0; i < 24; i++) {
+            temperaturas[i] = random.nextInt(max - min + 1) + min;
+        }
+        return temperaturas;
+    }
+    public static int ContarPicos(int[] temperaturas) {
+        int picos = 0;
+        for (int i = 1; i < 23; i++) {
+            if (temperaturas[i] > temperaturas[i - 1] && temperaturas[i] > temperaturas[i +1]) {
+                picos = picos +1;
+                
+            }
+        }
+        return picos;
+    }
+    public static int RachaMasLarga(int[] temperaturas){ 
+        int racha = 0;
+        int mayor = 0;
+        for (int i =1; i < 24; i++) {
+            if (temperaturas[i] > temperaturas[i - 1]) {
+                racha = racha + 1;
+                if (racha > mayor) {
+                    mayor = racha;
+                }
+                else {
+                    racha = 0;
+                }
+            }
+            return mayor;
+        }
+    }
+    public static int[] Diferencias(int[] temperaturas) {
+            int[] diferencias = new int[23];
+            
+            for (int i = 0; i < 23; i++) {
+                
+                diferencias[i] = temperaturas[i +1] - temperaturas[i];   
+            }
+            return diferencias;
+        }
+        public static void Ejercicio2(Scanner leer) {
+            
+        }
+        public static void Ejercicio3(Scanner leer) {
+            
+        }
+
+    private static void PrintArray(int[] Diferencias) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
         
-        
-        
-
     }
-
-    private static int[] GenerarTemperaturas(int min, int max) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
-    private static void PrintArray(int[] temperaturas) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
-    private static String ContarPicos(int[] temperaturas) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
-    private static String RachasMasLarga(int[] temperaturas) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
-    private static int[] Diferencias(int[] temperaturas) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
-}
+ 
