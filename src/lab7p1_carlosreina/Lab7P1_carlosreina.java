@@ -115,8 +115,8 @@ public class Lab7P1_carlosreina {
                     racha = 0;
                 }
             }
-            return mayor;
         }
+        return mayor;
     }
     public static int[] Diferencias(int[] temperaturas) {
             int[] diferencias = new int[23];
@@ -127,16 +127,109 @@ public class Lab7P1_carlosreina {
             }
             return diferencias;
         }
+    
         public static void Ejercicio2(Scanner leer) {
+            int tam;
             
+            System.out.println("Ejercicio 2 - Combitriz");
+            
+            System.out.print("Ingrese el tamano de la matriz (4 a 9): ");
+            tam = leer.nextInt();
+            
+            while (tam < 4 || tam > 9) {
+                System.out.println("Termino Invalido");
+                
+                System.out.print("Ingrese el tamano de la matriz (4 a 9): ");
+                tam = leer.nextInt();
+            }
+            
+            int[][] matriz = GenerarMatriz(tam);
+            
+            System.out.println("Matriz Generada:");
+            PrintMatriz(matriz);
+            
+            System.out.println("Resultados Combitriz; ");
+            PrintArray(Combitriz(matriz));
         }
+        public static int[][] GenerarMatriz(int tam) {
+            Random random = new Random();
+            
+            int[][] matriz =  new int[tam][tam];
+            
+            for (int i = 0; i < tam; i++) {
+                
+                for (int j = 0; j< tam; j++) {
+                    matriz[i][j] = random.nextInt(9) + 1;
+                    
+                }
+            }
+            return matriz;
+
+        }   
+        public static int[] Combitriz(int[][] matriz) {
+            
+            int tam = matriz.length;
+            
+            int sumaDiagonal = 0;
+            int productoDiagonalinversa = 1;
+            int sumaExterior = 0;
+            int sumaInterior = 0;
+            
+            for (int i = 0; i < tam; i++) {
+                for (int j = 0; j < tam; j++) {
+                    if (i == j) {
+                        sumaDiagonal = sumaDiagonal + matriz[i][j];
+                    }
+                    if (i + j == tam - 1) {
+                        productoDiagonalinversa = productoDiagonalinversa * matriz[i][j];
+                        
+                    }
+                    
+                    if (i == 0 || j== 0 || i == tam - 1 || j == tam - 1) {
+                        
+                        sumaExterior = sumaExterior + matriz[i][j];
+                        
+                    } else {
+                        
+                        sumaInterior = sumaInterior + matriz[i][j];
+                        
+                    }
+                }
+            }
+            int[] resultados = new int[4];
+            
+            resultados[0] = sumaDiagonal;
+            resultados[1] = productoDiagonalinversa;
+            resultados[2] = sumaExterior;
+            resultados[3] = sumaInterior;
+            
+            return resultados;
+        } 
+
+
+
+        public static void PrintMatriz(int[][] matriz) {
+            for (int i = 0; i < matriz.length; i++) {
+            
+                for (int j = 0; j < matriz.length; j++) {
+                    System.out.println("[ " + matriz[i][j] + "]");
+                }
+                System.out.println();
+            }
+        }
+        public static void PrintArray(int[] arreglo) {
+            for (int i = 0; i < arreglo.length; i++) {
+                System.out.println("[" + arreglo[i] + "]");
+                
+            }
+            System.out.println();
+        }
+
         public static void Ejercicio3(Scanner leer) {
             
         }
-
-    private static void PrintArray(int[] Diferencias) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
+}
+    
         
-    }
+    
  
